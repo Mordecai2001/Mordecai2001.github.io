@@ -75,7 +75,11 @@ PUBS = [
         "venue": "AAAI 2027",
         "venue_full": "AAAI Conference on Artificial Intelligence (AAAI 2027)",
         "to_appear": True,
-        "links": [("Code", "https://github.com/Mordecai2001/episig")],
+        # Hosted here (see HOSTED below): not public anywhere else yet. The signed AAAI form
+        # allows posting on the author's own web page with the AAAI copyright and source shown.
+        "links": [("Paper", "/files/papers/episig-aaai2027.pdf"),
+                  ("Supplement", "/files/papers/episig-aaai2027-supplement.pdf"),
+                  ("Code", "https://github.com/Mordecai2001/episig")],
         "thumb": None,
         "tldr": "Learns the parameters of a mechanistic SIRS model from path-signature features of "
                 "incidence data and forecasts influenza across U.S. regions.",
@@ -132,7 +136,9 @@ PUBS = [
         "authors": ["Donghwoon Kwon", ME, "Kiko Onishi", "Aryan Shah", "Jeong-Tak Ryu"],
         "venue": "MITA 2024",
         "venue_full": "International Conference on Multimedia Information Technology and Applications (MITA 2024)",
-        "links": [],
+        # Paper OA-1 in the public MITA 2024 proceedings (Google Drive, linked from
+        # sites.google.com/view/kmmsmita2024), checked 2026-12-18.
+        "links": [("Paper", "https://drive.google.com/file/d/1J-39QDqGNW9gY-8i87QH77YQgpGkera6/view")],
         "award": "Best Paper Award",
         "thumb": "../assets/thumbs/mita.jpg",
         "tldr": "An autoencoder detects network attacks on the imbalanced HIKARI-2021 dataset with a "
@@ -200,6 +206,17 @@ TALKS = [
 
 # Public copy of the CV (no in-preparation titles, no venue for double-blind work).
 CV_FILE = "files/Rares-Mihail_Neagu_CV.pdf"
+
+# Papers hosted on this site because no public copy exists elsewhere (2026-12-18).
+# (source, relative to D:/work/phd; served path). build_styles.py copies them.
+# CCWC 2025 is NOT here: IEEE allows only the accepted manuscript, and the local Overleaf
+# source (MMPEAD) is an Oct 2024 draft that differs from the published paper.
+HOSTED = [
+    ("projects/first-author/ACCEPTED/episig/aaai/camera_ready/paper.pdf",
+     "files/papers/episig-aaai2027.pdf"),
+    ("projects/first-author/ACCEPTED/episig/aaai/camera_ready/supplement.pdf",
+     "files/papers/episig-aaai2027-supplement.pdf"),
+]
 
 TEACHING = [
     {"title": "Instructor", "org": "WaterSoftHack 2026 (NSF CyberTraining)", "url": "https://watersofthack.github.io/",

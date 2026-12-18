@@ -7,7 +7,7 @@ import os
 import shutil
 from content import (ME, PROFILE, BIO, INTERESTS, NEWS, NEWS_VISIBLE, PUBS, TEACHING,
                      EXPERIENCE, EDUCATION, SERVICE, UPDATED,
-                     AFFILIATION, LOCATION, BIO_ACADEMIC, TALKS, CV_FILE)
+                     AFFILIATION, LOCATION, BIO_ACADEMIC, TALKS, CV_FILE, HOSTED)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = PROFILE
@@ -717,3 +717,13 @@ if __name__ == "__main__":
         print("copied public CV to ../" + CV_FILE)
     else:
         print("WARNING: no public CV at", cv_src)
+    # Papers with no public copy elsewhere are served from files/papers/.
+    phd = os.path.normpath(os.path.join(HERE, "..", ".."))
+    for src, served in HOSTED:
+        src_path = os.path.join(phd, src)
+        if os.path.exists(src_path):
+            os.makedirs(os.path.dirname(os.path.join(root, served)), exist_ok=True)
+            shutil.copyfile(src_path, os.path.join(root, served))
+            print("copied", src, "to ../" + served)
+        else:
+            print("WARNING: hosted paper missing:", src_path)
