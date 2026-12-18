@@ -16,7 +16,7 @@ PROFILE = {
                       "and design better ones when they are not.",
     "links": [
         ("Email", "mailto:rneagu@uiowa.edu"),
-        ("Scholar", "https://scholar.google.com/citations?user=WOMPBOYAAAAJ"),
+        ("Scholar", "https://scholar.google.com/citations?user=WOMPBOYAAAAJ&hl=en"),
         ("GitHub", "https://github.com/Mordecai2001"),
         ("ORCID", "https://orcid.org/0009-0007-7671-405X"),
         ("LinkedIn", "https://www.linkedin.com/in/rares-mihail-neagu/"),
@@ -51,8 +51,9 @@ INTERESTS = [
 
 # (date shown, ISO month for sorting, HTML text)
 NEWS = [
+    ("Dec 2026", "2026-12", "<em>EpiSig: Path-Signature Controlled Epidemic Forecasting</em> accepted to <strong>AAAI 2027</strong>."),
+    ("Dec 2026", "2026-12", 'Preprint <a href="https://arxiv.org/abs/2612.22912">Unified Weakly Modular Function Guarantees</a> is on arXiv.'),
     ("Nov 2026", "2026-11", "Presenting our CIKM 2026 paper on near-optimal greedy site selection in Rome, Italy."),
-    ("Sep 2026", "2026-09", 'Preprint <a href="https://arxiv.org/abs/2609.13825">ViperQ</a>, on order-flow patterns for reinforcement learning trading, is on arXiv.'),
     ("Aug 2026", "2026-08", "<em>Data-Driven Near-Optimal Regional Epidemic Surveillance</em> accepted to <strong>CIKM 2026</strong>."),
     ("Aug 2026", "2026-08", "Started as a Graduate Research Assistant on a CDC-funded project."),
     ("Jul 2026", "2026-07", 'Instructor at <a href="https://watersofthack.github.io/">WaterSoftHack 2026</a>, an NSF CyberTraining program for water science.'),
@@ -67,6 +68,18 @@ NEWS_VISIBLE = 6
 
 # kind: conf, preprint, review. featured: highlighted in styles that support it.
 PUBS = [
+    {
+        "key": "episig", "kind": "conf", "featured": True, "year": 2027, "date": "2026-12",
+        "title": "EpiSig: Path-Signature Controlled Epidemic Forecasting",
+        "authors": [ME, "Philip M. Polgreen", "Bijaya Adhikari"],
+        "venue": "AAAI 2027",
+        "venue_full": "AAAI Conference on Artificial Intelligence (AAAI 2027)",
+        "to_appear": True,
+        "links": [("Code", "https://github.com/Mordecai2001/episig")],
+        "thumb": None,
+        "tldr": "Learns the parameters of a mechanistic SIRS model from path-signature features of "
+                "incidence data and forecasts influenza across U.S. regions.",
+    },
     {
         "key": "cikm", "kind": "conf", "featured": True, "year": 2026, "date": "2026-08",
         "title": "Data-Driven Near-Optimal Regional Epidemic Surveillance",
@@ -90,16 +103,17 @@ PUBS = [
         "tldr": "Poses graph coarsening as an optimization problem: choose node merges that keep the "
                 "Laplacian spectral gap large, scored with matrix perturbation theory.",
     },
+    # ViperQ (arXiv:2609.13825) removed 2026-12-18 to match the CV (user's request).
     {
-        "key": "viperq", "kind": "preprint", "featured": False, "year": 2026, "date": "2026-09",
-        "title": "ViperQ: Order Flow Pattern Recognition via Auction Market Theory for Reinforcement Learning Trading",
-        "authors": ["Asser Moustafa", ME, "Jugal Kalita"],
+        "key": "wmf", "kind": "preprint", "featured": False, "year": 2026, "date": "2026-12",
+        "title": "Unified Weakly Modular Function Guarantees",
+        "authors": [ME, "Sriram Pemmaraju", "Bijaya Adhikari"],
         "venue": "arXiv 2026",
-        "venue_full": "arXiv:2609.13825, 2026",
-        "links": [("arXiv", "https://arxiv.org/abs/2609.13825")],
-        "thumb": "../assets/thumbs/viperq.jpg",
-        "tldr": "Turns auction market theory into a state representation for reinforcement learning "
-                "agents that trade on order flow.",
+        "venue_full": "arXiv:2612.22912",
+        "links": [("arXiv", "https://arxiv.org/abs/2612.22912")],
+        "thumb": None,
+        "tldr": "Batch greedy attains (1/alpha)(1 - e^{-alpha gamma eta}) of the optimum, which recovers "
+                "optimality on modular functions.",
     },
     {
         "key": "ccwc", "kind": "conf", "featured": False, "year": 2025, "date": "2025-01",
@@ -134,13 +148,58 @@ PUBS = [
         "thumb": "../assets/thumbs/snta.jpg",
         "tldr": "Measures how class imbalance in network traffic data changes what attack detectors learn.",
     },
+    # Under review: title only, no venue (double-blind). The IAAI reporting-artifact paper was
+    # rejected 2026-11-20 and EpiSig was accepted, so both left this list.
     {"key": "itsnds", "kind": "review", "year": 2026, "date": "2026-10",
-     "title": "Fast Information-Theoretic Surveillance in Continuous Network Dynamical Systems"},
-    {"key": "ras", "kind": "review", "year": 2026, "date": "2026-09",
-     "title": "When Can a Reporting Change Be Told Apart from an Epidemic? A Feasibility Test for Surveillance Data"},
-    {"key": "episig", "kind": "review", "year": 2026, "date": "2026-07",
-     "title": "EpiSig: Path-Signature Controlled Epidemic Forecasting"},
+     "title": "Fast Information-Theoretic Surveillance in Continuous Network Dynamical Systems",
+     "authors": [ME, "Bijaya Adhikari"]},
 ]
+
+# ---------------------------------------------------------------------------
+# Academic style (after Jeff Keithley's AcademicPages site), added 2026-12-18.
+# ---------------------------------------------------------------------------
+AFFILIATION = ("PhD Student, University of Iowa, Computer Science Department, "
+               "Computational Epidemiology Research Group")
+LOCATION = "Iowa City, Iowa"
+
+# The Bio is the CV's Summary of Qualifications (cv/full_cv/cv.tex), as on Jeff's site,
+# with the AAMAS venue left out because that paper is under double-blind review.
+BIO_ACADEMIC = (
+    'I am a PhD student in Computer Science at the University of Iowa, advised by '
+    '<a href="https://homepage.cs.uiowa.edu/~badhikari/">Dr. Bijaya Adhikari</a> in the '
+    '<a href="https://compepi.cs.uiowa.edu/">Computational Epidemiology research group</a>. '
+    'I also work closely with '
+    '<a href="https://cs.uiowa.edu/people/sriram-pemmaraju">Dr. Sriram Pemmaraju</a>. '
+    'My research builds optimization and machine learning methods with provable guarantees and '
+    'applies them to scientific data. My core question is when simple greedy algorithms are '
+    'provably near-optimal, and I answer it through curvature and weak submodularity. On the '
+    'application side, I built an epidemic forecaster that learns the parameters of a mechanistic '
+    'SIRS model from path-signature features of incidence data (AAAI 2027). I also designed '
+    'surveillance site selection on human mobility networks with a near-optimality guarantee '
+    '(CIKM 2026), and sensor placement for networked dynamical systems by conditional mutual '
+    'information (under review). Since August 2026 I have been a Graduate Research Assistant on a '
+    'CDC-funded project. Before graduate school I worked on network anomaly detection and financial '
+    'time series. I want to learn how machine learning can calibrate large simulation models and '
+    'quantify their uncertainty, so that scientific and public health decisions rest on models we '
+    'can trust.'
+)
+
+# (title, link, date shown, kind and venue line, optional one-line description)
+TALKS = [
+    ("Data-Driven Near-Optimal Regional Epidemic Surveillance",
+     "https://doi.org/10.1145/3799682.3841066",
+     "November 10, 2026",
+     "Poster, ACM CIKM 2026, Rome, Italy",
+     "Greedy selection of surveillance sites on human mobility networks with a near-optimality guarantee."),
+    ("Cloud, Edge, and Hybrid Computing for Water Science",
+     "https://watersofthack.github.io/",
+     "July 21 to 23, 2026",
+     "Workshops, WaterSoftHack 2026 (NSF CyberTraining Program), online",
+     "Three hands-on sessions on a shared JupyterHub on NSF Jetstream2, built around a flood early-warning system."),
+]
+
+# Public copy of the CV (no in-preparation titles, no venue for double-blind work).
+CV_FILE = "files/Rares-Mihail_Neagu_CV.pdf"
 
 TEACHING = [
     {"title": "Instructor", "org": "WaterSoftHack 2026 (NSF CyberTraining)", "url": "https://watersofthack.github.io/",

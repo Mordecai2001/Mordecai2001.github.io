@@ -4,8 +4,10 @@ Run from anywhere: python build_styles.py
 Writes a-classic.html, b-editorial.html, c-showcase.html, d-timeline.html next to this file.
 """
 import os
+import shutil
 from content import (ME, PROFILE, BIO, INTERESTS, NEWS, NEWS_VISIBLE, PUBS, TEACHING,
-                     EXPERIENCE, EDUCATION, SERVICE, UPDATED)
+                     EXPERIENCE, EDUCATION, SERVICE, UPDATED,
+                     AFFILIATION, LOCATION, BIO_ACADEMIC, TALKS, CV_FILE)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = PROFILE
@@ -116,7 +118,7 @@ def style_a():
         lk = links(p)
         rows.append(f"""
 <div class="pub{' featured' if p.get('featured') else ''}">
-  <div class="thumb"><img src="{p['thumb']}" alt=""></div>
+  {f'<div class="thumb"><img src="{p["thumb"]}" alt=""></div>' if p.get('thumb') else '<div class="thumb blank">paper</div>'}
   <div>
     <a class="ptitle" href="{(p['links'] or [('', '#')])[0][1]}">{p['title']}</a>
     <div class="meta">{authors(p)}</div>
@@ -344,9 +346,9 @@ footer { border-top:1px solid var(--rule); padding:26px 0 40px; color:var(--mute
 
 
 def style_c():
-    featured = [p for p in PUBLISHED if p["key"] in ("cikm", "kdd", "viperq")]
+    featured = [p for p in PUBLISHED if p["key"] in ("cikm", "kdd", "ccwc")]
     cards = "".join(f"""<article class="card">
-  <div class="fig"><img src="{p['thumb']}" alt=""></div>
+  <div class="fig">{f'<img src="{p["thumb"]}" alt="">' if p.get('thumb') else ''}</div>
   <div class="txt">
     <span class="tag">{p['venue']}</span>
     <h3>{p['title']}</h3>
@@ -533,12 +535,185 @@ def style_d():
 """
 
 
+# ---------------------------------------------------------------------------
+# E. Academic (dark): the AcademicPages layout of Jeff Keithley's site
+#    (jeffkeithley.github.io), in dark mode. Three pages plus a CV link.
+#    User's pick, 2026-12-18. This is the live site.
+# ---------------------------------------------------------------------------
+
+CSS_E = """
+:root { --bg:#17181b; --panel:#1d1f23; --rule:#2c2f35; --text:#c7cbd2; --head:#eceef1;
+        --muted:#959ba4; --link:#6cc3dc; --link-h:#a3dcec; --nav:#a9aeb6; }
+* { box-sizing:border-box; }
+html { font-size:16px; }
+body { margin:0; background:var(--bg); color:var(--text); display:flex; flex-direction:column; min-height:100vh;
+       font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+       line-height:1.55; -webkit-font-smoothing:antialiased; }
+a { color:var(--link); text-decoration:underline; text-underline-offset:2px; }
+a:hover { color:var(--link-h); }
+.masthead { border-bottom:1px solid var(--rule); background:var(--bg); position:sticky; top:0; z-index:5; }
+.masthead nav { max-width:1280px; margin:0 auto; padding:1.05rem 2.5rem; display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem 2.1rem; }
+.masthead a { color:var(--nav); text-decoration:none; font-size:1rem; }
+.masthead a.site { color:var(--head); font-weight:700; margin-right:1.4rem; }
+.masthead a:hover, .masthead a.on { color:var(--head); }
+.page { flex:1; width:100%; max-width:1280px; margin:0 auto; padding:2.1rem 2.5rem 4rem; display:flex; gap:4.2rem; }
+.sidebar { flex:0 0 190px; font-size:.78rem; color:var(--muted); }
+.sidebar img { width:128px; height:128px; border-radius:50%; object-fit:cover; padding:4px; border:1px solid var(--rule); display:block; }
+.sidebar .name { color:var(--head); font-weight:700; font-size:1rem; margin:.85rem 0 .35rem; }
+.sidebar .aff { line-height:1.45; margin:0 0 1rem; }
+.sidebar ul { list-style:none; margin:0; padding:0; }
+.sidebar li { margin:.42rem 0; display:flex; align-items:center; gap:.5rem; }
+.sidebar li i { width:14px; text-align:center; color:var(--muted); }
+.sidebar a { color:var(--muted); text-decoration:none; }
+.sidebar a:hover { color:var(--head); }
+main { flex:1; min-width:0; max-width:780px; }
+h1 { color:var(--head); font-size:1.65rem; line-height:1.25; margin:.1rem 0 .7rem; }
+h2 { color:var(--head); font-size:1.4rem; margin:.4rem 0 .6rem; }
+main p { margin:0 0 1rem; }
+.bio { font-size:1.02rem; }
+.item { margin:0 0 1.9rem; }
+.item h2 { font-size:1.18rem; margin:0 0 .45rem; }
+.item h2 a { color:var(--link); }
+.item p { margin:.2rem 0 .55rem; }
+.item .au { color:var(--muted); font-size:.93rem; }
+.item .award { color:#e7c46a; font-weight:600; }
+.item .date { color:var(--muted); font-size:.93rem; margin:0; }
+.sub { color:var(--head); font-size:1.05rem; margin:2.2rem 0 1.1rem; padding-bottom:.35rem; border-bottom:1px solid var(--rule); }
+footer { background:var(--panel); border-top:1px solid var(--rule); color:var(--muted); font-size:.75rem; }
+footer > div { max-width:1280px; margin:0 auto; padding:1.6rem 2.5rem 2rem; }
+footer .follow { font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin-bottom:.7rem; }
+footer .follow a { color:var(--muted); text-decoration:none; margin-left:1rem; }
+footer .follow a:hover { color:var(--head); }
+@media (max-width: 900px) {
+  .masthead nav { padding:.9rem 1.25rem; gap:.4rem 1.4rem; }
+  footer > div { padding:1.4rem 1.25rem 1.8rem; }
+  .page { flex-direction:column; gap:1.4rem; padding:1.3rem 1.25rem 3rem; }
+  .sidebar { flex:none; display:grid; grid-template-columns:56px 1fr; column-gap:.9rem; align-items:center; }
+  .sidebar img { width:56px; height:56px; padding:2px; grid-row:span 2; }
+  .sidebar .name { margin:0; }
+  .sidebar .aff { margin:0; }
+  .sidebar ul { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:.2rem 1.1rem; margin-top:.7rem; }
+}
+"""
+
+
+def head_e(title, prefix):
+    seo = SEO.replace("../assets/", prefix + "assets/")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>{title}</title>
+<meta name="description" content="{DESCRIPTION}">
+{seo}
+<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>{CSS_E}</style>
+</head>
+"""
+
+
+def sidebar_e(prefix):
+    icon = {"Email": "fa-solid fa-envelope", "Scholar": "fa-solid fa-graduation-cap",
+            "GitHub": "fa-brands fa-github", "ORCID": "fa-brands fa-orcid", "LinkedIn": "fa-brands fa-linkedin"}
+    label = {"Scholar": "Google Scholar"}
+    order = ["Email", "LinkedIn", "Scholar", "GitHub", "ORCID"]
+    by = dict(P["links"])
+    items = "".join(f'<li><i class="{icon[k]}" aria-hidden="true"></i><a href="{by[k]}">{label.get(k, k)}</a></li>'
+                    for k in order if k in by)
+    return f"""<aside class="sidebar">
+  <img src="{prefix}assets/photo.jpg" alt="Portrait of {ME}">
+  <div class="name">{ME}</div>
+  <p class="aff">{AFFILIATION}</p>
+  <ul>
+    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>{LOCATION}</span></li>
+    {items}
+  </ul>
+</aside>"""
+
+
+def page_e(title, active, prefix, body):
+    nav = [("Publications", "publications/"), ("Talks", "talks/"), ("CV", CV_FILE)]
+    navh = "".join(f'<a href="{prefix}{u}"{" class=\"on\"" if l == active else ""}>{l}</a>' for l, u in nav)
+    follow = "".join(f'<a href="{u}">{l}</a>' for l, u in P["links"] if l in ("Scholar", "GitHub", "LinkedIn"))
+    return head_e(title, prefix) + f"""<body>
+<header class="masthead"><nav><a class="site" href="{prefix or './'}">{ME}</a>{navh}</nav></header>
+<div class="page">
+{sidebar_e(prefix)}
+<main>
+{body}
+</main>
+</div>
+<footer><div>
+  <div class="follow">Follow:{follow}</div>
+  <div>&copy; 2026 {ME}. Last updated December 2026.</div>
+</div></footer>
+</body>
+</html>
+"""
+
+
+def pub_item_e(p):
+    first = (p.get("links") or [("", "")])[0][1]
+    title = f'<a href="{first}">{p["title"]}</a>' if first else p["title"]
+    aw = f' <span class="award">{p["award"]}.</span>' if p.get("award") else ""
+    if p["kind"] == "review":
+        where = "<p>Under review.</p>"
+    elif p.get("to_appear"):
+        where = f'<p>To appear in <em>{p["venue_full"]}</em>, {p["year"]}.{aw}</p>'
+    elif p["kind"] == "preprint":
+        where = f'<p>Preprint, <em>{p["venue_full"]}</em>, {p["year"]}</p>'
+    else:
+        where = f'<p>Published in <em>{p["venue_full"]}</em>, {p["year"]}.{aw}</p>'
+    lk = " &middot; ".join(f'{l} <a href="{u}">here</a>' for l, u in p.get("links", []))
+    return f"""<article class="item">
+  <h2>{title}</h2>
+  <p class="au">{authors(p)}</p>
+  {where}
+  {f'<p>{lk}</p>' if lk else ''}
+</article>"""
+
+
+def site_e():
+    """Return {relative path: html} for the live site."""
+    about = page_e(f"About {ME} - {ME}", "", "", f"""<h1>About {ME}</h1>
+<h2>Bio</h2>
+<p class="bio">{BIO_ACADEMIC}</p>""")
+    pubs_html = ("".join(pub_item_e(p) for p in PUBS if p["kind"] == "conf")
+                 + '<h2 class="sub">Preprints</h2>' + "".join(pub_item_e(p) for p in PUBS if p["kind"] == "preprint")
+                 + '<h2 class="sub">Under review</h2>' + "".join(pub_item_e(p) for p in PUBS if p["kind"] == "review"))
+    pubs = page_e(f"Publications - {ME}", "Publications", "../", f"<h1>Publications</h1>\n{pubs_html}")
+    talks_html = "".join(f"""<article class="item">
+  <h2><a href="{u}">{t}</a></h2>
+  <p class="date">{d}</p>
+  <p>{kind}</p>
+  {f'<p>{desc}</p>' if desc else ''}
+</article>""" for t, u, d, kind, desc in TALKS)
+    talks = page_e(f"Talks and presentations - {ME}", "Talks", "../", f"<h1>Talks and presentations</h1>\n{talks_html}")
+    return {"index.html": about, "publications/index.html": pubs, "talks/index.html": talks}
+
+
 if __name__ == "__main__":
     for name, fn in [("a-classic", style_a), ("b-editorial", style_b), ("c-showcase", style_c), ("d-timeline", style_d)]:
         with open(os.path.join(HERE, name + ".html"), "w", encoding="utf-8") as f:
             f.write(fn())
         print("wrote", name + ".html")
-    # The live site is the timeline style (user's pick, 2026-11-03), served from the folder above.
-    with open(os.path.join(HERE, "..", "index.html"), "w", encoding="utf-8") as f:
-        f.write(style_d().replace("../assets/", "assets/"))
-    print("wrote ../index.html (timeline)")
+    # The live site is style E, academic dark (user's pick, 2026-12-18; it replaced the
+    # timeline style picked 2026-11-03). It is served from the folder above.
+    root = os.path.join(HERE, "..")
+    for rel, html in site_e().items():
+        path = os.path.join(root, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(html)
+        print("wrote ../" + rel)
+    # The public CV is built in cv/full_cv (cv_public.tex) and copied here.
+    cv_src = os.path.normpath(os.path.join(HERE, "..", "..", "cv", "full_cv", "cv_public.pdf"))
+    if os.path.exists(cv_src):
+        os.makedirs(os.path.join(root, "files"), exist_ok=True)
+        shutil.copyfile(cv_src, os.path.join(root, CV_FILE))
+        print("copied public CV to ../" + CV_FILE)
+    else:
+        print("WARNING: no public CV at", cv_src)

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rares-Mihail Neagu</title>
+<meta name="color-scheme" content="dark">
+<title>About Rares-Mihail Neagu - Rares-Mihail Neagu</title>
 <meta name="description" content="Rares-Mihail Neagu is a PhD student in Computer Science at the University of Iowa working on combinatorial optimization and approximation guarantees for greedy algorithms.">
 <meta name="author" content="Rares-Mihail Neagu">
 <meta property="og:title" content="Rares-Mihail Neagu">
@@ -13,105 +14,86 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Person", "name": "Rares-Mihail Neagu", "jobTitle": "PhD Student",
  "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Iowa"},
- "sameAs": ["https://scholar.google.com/citations?user=WOMPBOYAAAAJ", "https://github.com/Mordecai2001", "https://orcid.org/0009-0007-7671-405X", "https://www.linkedin.com/in/rares-mihail-neagu/"]}
+ "sameAs": ["https://scholar.google.com/citations?user=WOMPBOYAAAAJ&hl=en", "https://github.com/Mordecai2001", "https://orcid.org/0009-0007-7671-405X", "https://www.linkedin.com/in/rares-mihail-neagu/"]}
 </script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-:root { --bg:#0c0f14; --panel:#131820; --ink:#e7e9ee; --muted:#8d96a5; --rule:#222a35; --gold:#ffcd00; --gold-dim:rgba(255,205,0,.14); }
+:root { --bg:#17181b; --panel:#1d1f23; --rule:#2c2f35; --text:#c7cbd2; --head:#eceef1;
+        --muted:#959ba4; --link:#6cc3dc; --link-h:#a3dcec; --nav:#a9aeb6; }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter, system-ui, sans-serif; font-size:16px; line-height:1.6; }
-a { color:var(--gold); text-decoration:none; }
-a:hover { text-decoration:underline; }
-.mono { font-family:"JetBrains Mono", ui-monospace, monospace; }
-.wrap { max-width:820px; margin:0 auto; padding:64px 24px 56px; }
-.top { display:grid; grid-template-columns:120px minmax(0,1fr); gap:28px; align-items:center; }
-.top img { width:120px; height:120px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); }
-h1 { font-size:2.1rem; font-weight:700; letter-spacing:-.02em; margin:0 0 4px; }
-.top .sub { color:var(--muted); margin:0 0 12px; }
-.top .lk { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:.82rem; }
-.statement { margin:38px 0 8px; font-size:1.3rem; line-height:1.5; font-weight:500; }
-.statement em { font-style:normal; color:var(--gold); }
-.bio { color:#c4c9d2; }
-.bio p { margin:0 0 12px; }
-.bio a { color:var(--ink); border-bottom:1px solid var(--gold); }
-.bio a:hover { text-decoration:none; color:var(--gold); }
-.chips { list-style:none; padding:0; margin:18px 0 0; display:flex; flex-wrap:wrap; gap:8px; }
-.chips li { font-size:.74rem; color:var(--ink); background:var(--gold-dim); border:1px solid rgba(255,205,0,.28); border-radius:999px; padding:3px 11px; }
-h2 { font-size:.78rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin:52px 0 18px; }
-.tl { position:relative; margin:0; padding:0; list-style:none; }
-.tl::before { content:""; position:absolute; left:92px; top:6px; bottom:6px; width:1px; background:var(--rule); }
-.yr { display:grid; grid-template-columns:92px minmax(0,1fr); }
-.yr > .y { font-size:1.05rem; color:var(--gold); padding-top:12px; }
-.ev { position:relative; padding:12px 0 12px 30px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px; align-items:start; }
-.ev::before { content:""; position:absolute; left:-4px; top:21px; width:9px; height:9px; border-radius:50%; background:var(--bg); border:2px solid var(--muted); }
-.ev.paper::before, .ev.award::before { border-color:var(--gold); background:var(--gold); }
-.ev .k { font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
-.ev.paper .k, .ev.award .k { color:var(--gold); }
-.ev .t { font-weight:600; line-height:1.4; }
-.ev .a { color:var(--muted); font-size:.9rem; }
-.ev .a b { color:var(--ink); font-weight:600; }
-.ev .x { color:#c4c9d2; font-size:.92rem; margin-top:3px; }
-.ev .l { display:flex; gap:14px; font-size:.78rem; margin-top:6px; }
-.ev img { width:150px; height:96px; object-fit:contain; background:#fff; border-radius:8px; padding:4px; }
-.ev .when { font-size:.72rem; color:var(--muted); }
-.grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-.box { background:var(--panel); border:1px solid var(--rule); border-radius:12px; padding:18px 20px; }
-.box .t { font-weight:600; }
-.box p { margin:2px 0 0; color:var(--muted); font-size:.9rem; }
-footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--rule); color:var(--muted); font-size:.75rem; display:flex; justify-content:space-between; }
-@media (max-width:700px) {
-  .wrap { padding:40px 16px; }
-  .top { grid-template-columns:1fr; gap:16px; }
-  .tl::before { left:56px; }
-  .yr { grid-template-columns:56px minmax(0,1fr); }
-  .ev { grid-template-columns:1fr; padding-left:22px; }
-  .ev img { width:100%; height:140px; }
-  .grid { grid-template-columns:1fr; }
+html { font-size:16px; }
+body { margin:0; background:var(--bg); color:var(--text); display:flex; flex-direction:column; min-height:100vh;
+       font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+       line-height:1.55; -webkit-font-smoothing:antialiased; }
+a { color:var(--link); text-decoration:underline; text-underline-offset:2px; }
+a:hover { color:var(--link-h); }
+.masthead { border-bottom:1px solid var(--rule); background:var(--bg); position:sticky; top:0; z-index:5; }
+.masthead nav { max-width:1280px; margin:0 auto; padding:1.05rem 2.5rem; display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem 2.1rem; }
+.masthead a { color:var(--nav); text-decoration:none; font-size:1rem; }
+.masthead a.site { color:var(--head); font-weight:700; margin-right:1.4rem; }
+.masthead a:hover, .masthead a.on { color:var(--head); }
+.page { flex:1; width:100%; max-width:1280px; margin:0 auto; padding:2.1rem 2.5rem 4rem; display:flex; gap:4.2rem; }
+.sidebar { flex:0 0 190px; font-size:.78rem; color:var(--muted); }
+.sidebar img { width:128px; height:128px; border-radius:50%; object-fit:cover; padding:4px; border:1px solid var(--rule); display:block; }
+.sidebar .name { color:var(--head); font-weight:700; font-size:1rem; margin:.85rem 0 .35rem; }
+.sidebar .aff { line-height:1.45; margin:0 0 1rem; }
+.sidebar ul { list-style:none; margin:0; padding:0; }
+.sidebar li { margin:.42rem 0; display:flex; align-items:center; gap:.5rem; }
+.sidebar li i { width:14px; text-align:center; color:var(--muted); }
+.sidebar a { color:var(--muted); text-decoration:none; }
+.sidebar a:hover { color:var(--head); }
+main { flex:1; min-width:0; max-width:780px; }
+h1 { color:var(--head); font-size:1.65rem; line-height:1.25; margin:.1rem 0 .7rem; }
+h2 { color:var(--head); font-size:1.4rem; margin:.4rem 0 .6rem; }
+main p { margin:0 0 1rem; }
+.bio { font-size:1.02rem; }
+.item { margin:0 0 1.9rem; }
+.item h2 { font-size:1.18rem; margin:0 0 .45rem; }
+.item h2 a { color:var(--link); }
+.item p { margin:.2rem 0 .55rem; }
+.item .au { color:var(--muted); font-size:.93rem; }
+.item .award { color:#e7c46a; font-weight:600; }
+.item .date { color:var(--muted); font-size:.93rem; margin:0; }
+.sub { color:var(--head); font-size:1.05rem; margin:2.2rem 0 1.1rem; padding-bottom:.35rem; border-bottom:1px solid var(--rule); }
+footer { background:var(--panel); border-top:1px solid var(--rule); color:var(--muted); font-size:.75rem; }
+footer > div { max-width:1280px; margin:0 auto; padding:1.6rem 2.5rem 2rem; }
+footer .follow { font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin-bottom:.7rem; }
+footer .follow a { color:var(--muted); text-decoration:none; margin-left:1rem; }
+footer .follow a:hover { color:var(--head); }
+@media (max-width: 900px) {
+  .masthead nav { padding:.9rem 1.25rem; gap:.4rem 1.4rem; }
+  footer > div { padding:1.4rem 1.25rem 1.8rem; }
+  .page { flex-direction:column; gap:1.4rem; padding:1.3rem 1.25rem 3rem; }
+  .sidebar { flex:none; display:grid; grid-template-columns:56px 1fr; column-gap:.9rem; align-items:center; }
+  .sidebar img { width:56px; height:56px; padding:2px; grid-row:span 2; }
+  .sidebar .name { margin:0; }
+  .sidebar .aff { margin:0; }
+  .sidebar ul { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:.2rem 1.1rem; margin-top:.7rem; }
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <img src="assets/photo.jpg" alt="Portrait of Rares-Mihail Neagu">
-    <div>
-      <h1>Rares-Mihail Neagu</h1>
-      <p class="sub">PhD Student in Computer Science, University of Iowa</p>
-      <div class="lk"><a class="mono" href="mailto:rneagu@uiowa.edu">email</a><a class="mono" href="https://scholar.google.com/citations?user=WOMPBOYAAAAJ">scholar</a><a class="mono" href="https://github.com/Mordecai2001">github</a><a class="mono" href="https://orcid.org/0009-0007-7671-405X">orcid</a><a class="mono" href="https://www.linkedin.com/in/rares-mihail-neagu/">linkedin</a></div>
-    </div>
-  </div>
-  <p class="statement">I study when simple greedy algorithms are <em>provably near-optimal</em>, and design better ones when they are not.</p>
-  <div class="bio"><p>I am a PhD student in Computer Science at the University of Iowa, advised by <a href="https://homepage.cs.uiowa.edu/~badhikari/">Dr. Bijaya Adhikari</a>. I work on combinatorial optimization and machine learning, with a focus on approximation guarantees for selection problems on networks.</p>
-<p>Many decisions come down to picking a small set out of a very large one: which sensors to place, which nodes of a graph to merge, which data streams to watch. Greedy algorithms solve these problems well in practice, but the classical guarantee only covers submodular objectives. My work extends such guarantees through curvature and weaker forms of submodularity, and turns them into certificates that bound how far a given solution is from the best one.</p>
-<p>My applications so far come from disease surveillance and graph learning. Before Iowa, I earned a B.S. in Computer Science with a minor in Mathematics from North Central College (summa cum laude), where I worked on network anomaly detection and financial time series.</p></div>
-  <ul class="chips mono"><li>Submodular and weakly submodular optimization</li><li>Curvature and approximation guarantees for greedy</li><li>Online optimization and regret</li><li>Optimization on graphs and networks</li><li>Machine-checked proofs in Lean 4</li></ul>
-
-  <h2 class="mono">Timeline</h2>
-  <ul class="tl"><li class="yr"><span class="y mono">2026</span><div><div class="ev talk"><div>
-<div class="k mono">Nov · Talk</div><div class="t">Presenting at CIKM 2026, Rome</div></div></div><div class="ev paper"><div>
-<div class="k mono">Oct · Under review</div><div class="t">Three manuscripts under review</div><div class="x">Fast Information-Theoretic Surveillance in Continuous Network Dynamical Systems<br>When Can a Reporting Change Be Told Apart from an Epidemic? A Feasibility Test for Surveillance Data<br>EpiSig: Path-Signature Controlled Epidemic Forecasting</div></div></div><div class="ev paper"><div>
-<div class="k mono">Sep · arXiv 2026</div><div class="t">ViperQ: Order Flow Pattern Recognition via Auction Market Theory for Reinforcement Learning Trading</div><div class="a">Asser Moustafa, <b>Rares-Mihail Neagu</b>, Jugal Kalita</div><div class="x">Turns auction market theory into a state representation for reinforcement learning agents that trade on order flow.</div><div class="l mono"><a href="https://arxiv.org/abs/2609.13825">arXiv</a></div></div><img src="assets/thumbs/viperq.jpg" alt=""></div><div class="ev paper"><div>
-<div class="k mono">Aug · CIKM 2026</div><div class="t">Data-Driven Near-Optimal Regional Epidemic Surveillance</div><div class="a"><b>Rares-Mihail Neagu</b>, Jeffrey Keithley, Xin Zan, Sriram Pemmaraju, Bijaya Adhikari</div><div class="x">Casts site selection on mobility networks as monotone set-function maximization and gives a curvature-aware greedy algorithm with a constant-factor guarantee.</div><div class="l mono"><a href="https://doi.org/10.1145/3799682.3841066">Paper</a><a href="https://github.com/Mordecai2001/near-optimal-surveillance">Code</a></div></div><img src="assets/thumbs/cikm.jpg" alt=""></div><div class="ev role"><div>
-<div class="k mono">Aug · Research</div><div class="t">Graduate Research Assistant, University of Iowa</div><div class="x">Optimization and learning methods for data-driven surveillance (CDC-funded).</div></div></div><div class="ev role"><div>
-<div class="k mono">Jul · Teaching</div><div class="t">Instructor, WaterSoftHack 2026 (NSF CyberTraining)</div><div class="x">Taught hands-on sessions on cloud, edge, and hybrid computing for water science on NSF Jetstream2 and JupyterHub.</div></div></div><div class="ev paper"><div>
-<div class="k mono">May · KDD 2026</div><div class="t">Spectral Gap-Driven Coarsening for Dynamic Graph Neural Networks</div><div class="a">Hieu Vu, <b>Rares-Mihail Neagu</b>, Bijaya Adhikari</div><div class="x">Poses graph coarsening as an optimization problem: choose node merges that keep the Laplacian spectral gap large, scored with matrix perturbation theory.</div><div class="l mono"><a href="https://doi.org/10.1145/3770855.3818105">Paper</a></div></div><img src="assets/thumbs/kdd.jpg" alt=""></div></div></li><li class="yr"><span class="y mono">2025</span><div><div class="ev role"><div>
-<div class="k mono">Aug · Teaching</div><div class="t">Graduate Teaching Assistant, Department of Computer Science, University of Iowa</div><div class="x">Led weekly seminars on algorithmic problem solving for more than 75 undergraduates.</div></div></div><div class="ev role"><div>
-<div class="k mono">Aug · Education</div><div class="t">Started the Ph.D. in Computer Science, University of Iowa</div></div></div><div class="ev role"><div>
-<div class="k mono">May · Education</div><div class="t">B.S. in Computer Science, North Central College, summa cum laude</div></div></div><div class="ev paper"><div>
-<div class="k mono">Jan · CCWC 2025</div><div class="t">Multifractal Predictive Modeling of Post-Earnings Announcement Drift</div><div class="a">Nnamdi Nwanze, <b>Rares-Mihail Neagu</b>, Asser Nasser Moustafa</div><div class="x">Uses the multifractal structure of price series to predict how stocks drift after earnings announcements.</div><div class="l mono"><a href="https://doi.org/10.1109/CCWC62904.2025.10903883">Paper</a></div></div><img src="assets/thumbs/ccwc.jpg" alt=""></div></div></li><li class="yr"><span class="y mono">2024</span><div><div class="ev award"><div>
-<div class="k mono">Jul · MITA 2024 · best paper</div><div class="t">Unsupervised Learning Model for Network Anomaly Detection Using an Imbalanced Dataset</div><div class="a">Donghwoon Kwon, <b>Rares-Mihail Neagu</b>, Kiko Onishi, Aryan Shah, Jeong-Tak Ryu</div><div class="x">An autoencoder detects network attacks on the imbalanced HIKARI-2021 dataset with a 93.71% weighted F1 score. <span style="color:var(--gold)">Best Paper Award</span></div><div class="l mono"></div></div><img src="assets/thumbs/mita.jpg" alt=""></div><div class="ev role"><div>
-<div class="k mono">May · Research</div><div class="t">Software and Financial Engineering Researcher, North Central College</div><div class="x">Studied post-earnings announcement drift across more than 10,000 S&amp;P 500 earnings events.</div></div></div></div></li><li class="yr"><span class="y mono">2023</span><div><div class="ev paper"><div>
-<div class="k mono">Jul · SNTA 2023</div><div class="t">Evaluating Unbalanced Network Data for Attack Detection</div><div class="a">Donghwoon Kwon, <b>Rares-Mihail Neagu</b>, Prem Rasakonda, Jeong Tak Ryu, Jinoh Kim</div><div class="x">Measures how class imbalance in network traffic data changes what attack detectors learn.</div><div class="l mono"><a href="https://doi.org/10.1145/3589012.3594898">Paper</a></div></div><img src="assets/thumbs/snta.jpg" alt=""></div><div class="ev role"><div>
-<div class="k mono">Jan · Research</div><div class="t">AI and Cybersecurity Research Assistant, North Central College</div><div class="x">Led an undergraduate team on network anomaly detection with the HIKARI-2021 dataset.</div></div></div></div></li><li class="yr"><span class="y mono">2021</span><div><div class="ev role"><div>
-<div class="k mono">Aug · Education</div><div class="t">Started at North Central College</div></div></div></div></li></ul>
-
-  <h2 class="mono">Service and honors</h2>
-  <div class="grid"><div class="box"><div class="t">Subreviewer, The ACM Web Conference (WWW 2026)</div></div><div class="box"><div class="t">Best Paper Award, MITA 2024</div></div><div class="box"><div class="t">Summa cum laude, North Central College, 2025</div></div></div>
-
-  <footer class="mono"><span>rneagu [at] uiowa [dot] edu</span><span>updated november 2026</span></footer>
+<header class="masthead"><nav><a class="site" href="./">Rares-Mihail Neagu</a><a href="publications/">Publications</a><a href="talks/">Talks</a><a href="files/Rares-Mihail_Neagu_CV.pdf">CV</a></nav></header>
+<div class="page">
+<aside class="sidebar">
+  <img src="assets/photo.jpg" alt="Portrait of Rares-Mihail Neagu">
+  <div class="name">Rares-Mihail Neagu</div>
+  <p class="aff">PhD Student, University of Iowa, Computer Science Department, Computational Epidemiology Research Group</p>
+  <ul>
+    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Iowa City, Iowa</span></li>
+    <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:rneagu@uiowa.edu">Email</a></li><li><i class="fa-brands fa-linkedin" aria-hidden="true"></i><a href="https://www.linkedin.com/in/rares-mihail-neagu/">LinkedIn</a></li><li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><a href="https://scholar.google.com/citations?user=WOMPBOYAAAAJ&hl=en">Google Scholar</a></li><li><i class="fa-brands fa-github" aria-hidden="true"></i><a href="https://github.com/Mordecai2001">GitHub</a></li><li><i class="fa-brands fa-orcid" aria-hidden="true"></i><a href="https://orcid.org/0009-0007-7671-405X">ORCID</a></li>
+  </ul>
+</aside>
+<main>
+<h1>About Rares-Mihail Neagu</h1>
+<h2>Bio</h2>
+<p class="bio">I am a PhD student in Computer Science at the University of Iowa, advised by <a href="https://homepage.cs.uiowa.edu/~badhikari/">Dr. Bijaya Adhikari</a> in the <a href="https://compepi.cs.uiowa.edu/">Computational Epidemiology research group</a>. I also work closely with <a href="https://cs.uiowa.edu/people/sriram-pemmaraju">Dr. Sriram Pemmaraju</a>. My research builds optimization and machine learning methods with provable guarantees and applies them to scientific data. My core question is when simple greedy algorithms are provably near-optimal, and I answer it through curvature and weak submodularity. On the application side, I built an epidemic forecaster that learns the parameters of a mechanistic SIRS model from path-signature features of incidence data (AAAI 2027). I also designed surveillance site selection on human mobility networks with a near-optimality guarantee (CIKM 2026), and sensor placement for networked dynamical systems by conditional mutual information (under review). Since August 2026 I have been a Graduate Research Assistant on a CDC-funded project. Before graduate school I worked on network anomaly detection and financial time series. I want to learn how machine learning can calibrate large simulation models and quantify their uncertainty, so that scientific and public health decisions rest on models we can trust.</p>
+</main>
 </div>
+<footer><div>
+  <div class="follow">Follow:<a href="https://scholar.google.com/citations?user=WOMPBOYAAAAJ&hl=en">Scholar</a><a href="https://github.com/Mordecai2001">GitHub</a><a href="https://www.linkedin.com/in/rares-mihail-neagu/">LinkedIn</a></div>
+  <div>&copy; 2026 Rares-Mihail Neagu. Last updated December 2026.</div>
+</div></footer>
 </body>
 </html>
