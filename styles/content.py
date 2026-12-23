@@ -51,6 +51,7 @@ INTERESTS = [
 
 # (date shown, ISO month for sorting, HTML text)
 NEWS = [
+    ("Dec 2026", "2026-12", "<em>Fast Information-Theoretic Surveillance in Continuous Network Dynamical Systems</em> accepted to <strong>AAMAS 2027</strong>."),
     ("Dec 2026", "2026-12", "<em>EpiSig: Path-Signature Controlled Epidemic Forecasting</em> accepted to <strong>AAAI 2027</strong>."),
     ("Dec 2026", "2026-12", 'Preprint <a href="https://arxiv.org/abs/2612.22912">Unified Weakly Modular Function Guarantees</a> is on arXiv.'),
     ("Nov 2026", "2026-11", "Presenting our CIKM 2026 paper on near-optimal greedy site selection in Rome, Italy."),
@@ -68,6 +69,19 @@ NEWS_VISIBLE = 6
 
 # kind: conf, preprint, review. featured: highlighted in styles that support it.
 PUBS = [
+    {
+        "key": "itsnds", "kind": "conf", "featured": True, "year": 2027, "date": "2026-12",
+        "title": "Fast Information-Theoretic Surveillance in Continuous Network Dynamical Systems",
+        "authors": [ME, "Bijaya Adhikari"],
+        "venue": "AAMAS 2027",
+        "venue_full": "International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2027), Hanoi, Vietnam",
+        "to_appear": True,
+        # Accepted 2026-12-21. No public PDF until the camera-ready (due 25 Jan 2027).
+        "links": [],
+        "thumb": None,
+        "tldr": "Chooses a few sensors to estimate a network's aggregate state by greedy mutual "
+                "information, with a guarantee set by the correlations between nodes.",
+    },
     {
         "key": "episig", "kind": "conf", "featured": True, "year": 2027, "date": "2026-12",
         "title": "EpiSig: Path-Signature Controlled Epidemic Forecasting",
@@ -154,11 +168,8 @@ PUBS = [
         "thumb": "../assets/thumbs/snta.jpg",
         "tldr": "Measures how class imbalance in network traffic data changes what attack detectors learn.",
     },
-    # Under review: title only, no venue (double-blind). The IAAI reporting-artifact paper was
-    # rejected 2026-11-20 and EpiSig was accepted, so both left this list.
-    {"key": "itsnds", "kind": "review", "year": 2026, "date": "2026-10",
-     "title": "Fast Information-Theoretic Surveillance in Continuous Network Dynamical Systems",
-     "authors": [ME, "Bijaya Adhikari"]},
+    # Under review: title only, no venue (double-blind). None at the moment: the IAAI paper was
+    # rejected 2026-11-20, and EpiSig and the AAMAS paper were accepted.
 ]
 
 # ---------------------------------------------------------------------------
@@ -168,8 +179,7 @@ AFFILIATION = ("PhD Student, University of Iowa, Computer Science Department, "
                "Computational Epidemiology Research Group")
 LOCATION = "Iowa City, Iowa"
 
-# The Bio is the CV's Summary of Qualifications (cv/full_cv/cv.tex), as on Jeff's site,
-# with the AAMAS venue left out because that paper is under double-blind review.
+# The Bio is the CV's Summary of Qualifications (cv/full_cv/cv.tex), as on Jeff's site.
 BIO_ACADEMIC = (
     'I am a PhD student in Computer Science at the University of Iowa, advised by '
     '<a href="https://homepage.cs.uiowa.edu/~badhikari/">Dr. Bijaya Adhikari</a> in the '
@@ -183,7 +193,7 @@ BIO_ACADEMIC = (
     'SIRS model from path-signature features of incidence data (AAAI 2027). I also designed '
     'surveillance site selection on human mobility networks with a near-optimality guarantee '
     '(CIKM 2026), and sensor placement for networked dynamical systems by conditional mutual '
-    'information (under review). Since August 2026 I have been a Graduate Research Assistant on a '
+    'information (AAMAS 2027). Since August 2026 I have been a Graduate Research Assistant on a '
     'CDC-funded project. Before graduate school I worked on network anomaly detection and financial '
     'time series. I want to learn how machine learning can calibrate large simulation models and '
     'quantify their uncertainty, so that scientific and public health decisions rest on models we '

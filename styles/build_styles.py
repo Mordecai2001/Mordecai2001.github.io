@@ -681,9 +681,13 @@ def site_e():
     about = page_e(f"About {ME} - {ME}", "", "", f"""<h1>About {ME}</h1>
 <h2>Bio</h2>
 <p class="bio">{BIO_ACADEMIC}</p>""")
+    # A section heading appears only when its list is not empty (no paper is under review
+    # since the AAMAS paper was accepted in December 2026).
+    def section(name, kind):
+        items = [p for p in PUBS if p["kind"] == kind]
+        return f'<h2 class="sub">{name}</h2>' + "".join(pub_item_e(p) for p in items) if items else ""
     pubs_html = ("".join(pub_item_e(p) for p in PUBS if p["kind"] == "conf")
-                 + '<h2 class="sub">Preprints</h2>' + "".join(pub_item_e(p) for p in PUBS if p["kind"] == "preprint")
-                 + '<h2 class="sub">Under review</h2>' + "".join(pub_item_e(p) for p in PUBS if p["kind"] == "review"))
+                 + section("Preprints", "preprint") + section("Under review", "review"))
     pubs = page_e(f"Publications - {ME}", "Publications", "../", f"<h1>Publications</h1>\n{pubs_html}")
     talks_html = "".join(f"""<article class="item">
   <h2><a href="{u}">{t}</a></h2>
