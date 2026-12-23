@@ -52,6 +52,7 @@ INTERESTS = [
 # (date shown, ISO month for sorting, HTML text)
 NEWS = [
     ("Dec 2026", "2026-12", "<em>Fast Information-Theoretic Surveillance in Continuous Network Dynamical Systems</em> accepted to <strong>AAMAS 2027</strong>."),
+    ("Dec 2026", "2026-12", 'Our <a href="https://doi.org/10.5194/hess-30-7963-2026">WaterSoftHack cybertraining paper</a> is out in <strong>Hydrology and Earth System Sciences</strong>.'),
     ("Dec 2026", "2026-12", "<em>EpiSig: Path-Signature Controlled Epidemic Forecasting</em> accepted to <strong>AAAI 2027</strong>."),
     ("Dec 2026", "2026-12", 'Preprint <a href="https://arxiv.org/abs/2612.22912">Unified Weakly Modular Function Guarantees</a> is on arXiv.'),
     ("Nov 2026", "2026-11", "Presenting our CIKM 2026 paper on near-optimal greedy site selection in Rome, Italy."),
@@ -97,6 +98,22 @@ PUBS = [
         "thumb": None,
         "tldr": "Learns the parameters of a mechanistic SIRS model from path-signature features of "
                 "incidence data and forecasts influenza across U.S. regions.",
+    },
+    {
+        # A journal article. kind "conf" is the generic "published" kind here, so the live page
+        # prints "Published in <journal>, 2026." Open access (CC BY 4.0), so the DOI is enough.
+        "key": "hess", "kind": "conf", "featured": False, "year": 2026, "date": "2026-12",
+        "title": "WaterSoftHack Cybertraining: Reproducible Data Science, Machine Learning, and Cloud "
+                 "and Edge Computing Training for Collaborative Water Science Research",
+        "authors": ["Krishna Panthi", "Vidya Samadi", "Nima Zafarmomen", "Mostafa Saberian",
+                    "Adarsha Neupane", "Carlos Erazo Ramirez", ME, "Bijaya Adhikari",
+                    "Anthony Castronova", "Ibrahim Demir"],
+        "venue": "HESS 2026",
+        "venue_full": "Hydrology and Earth System Sciences, vol. 30, no. 24",
+        "links": [("Paper", "https://doi.org/10.5194/hess-30-7963-2026")],
+        "thumb": None,
+        "tldr": "Reports the NSF WaterSoftHack cybertraining program in data science, machine learning, "
+                "and cloud and edge computing for water scientists.",
     },
     {
         "key": "cikm", "kind": "conf", "featured": True, "year": 2026, "date": "2026-08",
